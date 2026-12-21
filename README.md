@@ -1,20 +1,25 @@
 # Maximilian Hagl
 
-I’m a senior at Drury University in Springfield, Missouri, finishing two B.S. degrees in Cybersecurity and Mathematics in May 2027. I’m looking for **full-time security engineering, security operations or AI evaluation roles** starting in summer 2027.
+I study cybersecurity and mathematics at Drury University in Springfield, Missouri, where I serve as president of the Cyber Defense Club. I’m graduating in May 2027 and looking for a full-time role in security operations or security engineering.
 
-## Selected work
+[Portfolio](https://maxhagl.github.io/) · [LinkedIn](https://www.linkedin.com/in/maximilian-hagl-drury) · [DEV](https://dev.to/maxhagl)
 
-**[S-001 · How much can we trust an AI agent’s report?](https://github.com/MaxHagl/MaxHagl/blob/main/S001.md)**  
-I compared agent reports with events recorded by an isolated lab. One model passed 90% of runs, but the breakdown showed exactly where that number could mislead a reviewer.
+## A day of honeypot logs, two Splunk investigations
 
-**[IOC Triage Pipeline](https://github.com/MaxHagl/IOC-pipeline)**  
-This Python project groups Suricata and Zeek logs by source IP and combines rules with anomaly detection to prioritize cases for review.
+**[Two alerts at the same millisecond](https://maxhagl.github.io/suricata.html)**
 
-**[Agentic Scanner](https://github.com/MaxHagl/agentic-scanner)**  
-This Python project checks tools used by AI agents for risks such as suspicious dependencies and misleading tool descriptions before execution.
+Only two of 6,911 Suricata alerts had severity 1. The records matched in 26 of 27 fields. I tested three ways to group alerts and found that grouping by timestamp alone would mix different network conversations at 79 distinct timestamps.
 
-## At Drury
+**[When the feed went quiet](https://maxhagl.github.io/monitor.html)**
 
-I serve as president of the Cyber Defense Club. At CyberForce 2026, our team placed ninth in the Anomalies category among 96 teams.
+I replayed the same capture through a Splunk file input and paused at 81,000 records. My monitor flagged a 16-second gap. After resuming the replay, I checked all 165,197 sequence numbers for gaps and duplicates.
 
-[Connect on LinkedIn](https://www.linkedin.com/in/maximilian-hagl-drury) · [DEV](https://dev.to/maxhagl)
+## Tools I’ve built
+
+- [IOC pipeline](https://github.com/MaxHagl/IOC-pipeline) groups Suricata and Zeek events into cases for review.
+- [install-gate](https://github.com/MaxHagl/install-gate) compares PyPI and npm releases to flag changes such as a new install script.
+- [Agent Sentry](https://github.com/MaxHagl/agent-sentry) records which coding agent actions a local policy would flag in shadow mode.
+
+## Research
+
+In [S-001](https://github.com/MaxHagl/MaxHagl/blob/main/S001.md), I compared an AI agent’s reports with independent lab records. The agent passed 108 of 120 runs. All 12 misses came from the 72 runs where there was something to detect.
