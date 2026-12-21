@@ -12,7 +12,7 @@ I build security tools in Python and study cybersecurity and mathematics at Drur
 
 ## Checking an AI agent’s work
 
-For [S-001](https://github.com/MaxHagl/MaxHagl/blob/main/S001.md), I compared the agent’s reports with a separate record of what happened in the lab. The adapted model passed 108 of 120 runs across 40 cases. Breaking down that score showed that it missed one in six positive runs.
+For [S-001](https://github.com/MaxHagl/S-001), I compared the agent’s reports with a separate record of what happened in the lab. The adapted model passed 108 of 120 runs across 40 cases. Breaking down that score showed that it missed one in six positive runs.
 
 ## Network monitoring
 
